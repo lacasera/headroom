@@ -1,0 +1,25 @@
+[package]
+name = "headroom"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
+rune = { git = "https://github.com/anomalyco/rune", rev = "0142afc9eb5b57644662862bdfa782b0e710dc92" }
+rune-kit-core = { git = "https://github.com/anomalyco/rune", rev = "0142afc9eb5b57644662862bdfa782b0e710dc92", default-features = false, features = ["extra-widgets", "menu"] }
+
+[features]
+# Draws the popup to a file with no window: scripts/pictures.sh
+pictures = ["rune/tooling"]
+
+# This app is about saving space, so its own builds carry no debug files.
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
